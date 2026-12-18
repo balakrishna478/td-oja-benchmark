@@ -34,3 +34,11 @@ for b in (0.25, 0.4, 0.656):
     i6 = np.searchsorted(ck, 2000000)
     s.append(f'paired (both entered, n={sel.sum()}): coupled/oracle E e_F at 2e6 = {d["ef"][sel,3,i6].mean()/d["ef"][sel,7,i6].mean():.2f}')
     print('\n  '.join(s))
+
+print('\nsame seed set: both the coupled and the oracle run entered by T=2e5')
+for b in (0.25, 0.4, 0.656):
+    d = np.load(f'results/a60_b{b:.3f}_30seeds.npz'); ck = d['ckpts']
+    m = (ck >= 200000) & (ck <= 2000000); lx = np.log(ck[m])
+    sel = (d['tau_in'][:, 3] >= 0) & (d['tau_in'][:, 3] <= 200000) & (d['tau_in'][:, 7] >= 0) & (d['tau_in'][:, 7] <= 200000)
+    r = [np.polyfit(lx, np.log(d['ef'][sel, k, :][:, m].mean(0)), 1)[0] for k in (3, 7)]
+    print(f'b={b}: n={sel.sum()}, coupled {r[0]:.3f}, oracle {r[1]:.3f}')
