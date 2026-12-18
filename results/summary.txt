@@ -1,0 +1,175 @@
+=== 1. Replication of manuscript setting (a=20, seeds 0-4, T<=2e5) ===
+critic MSE at paper horizons: [0.3099, 0.1786, 0.1085, 0.0754, 0.053] (paper: 0.2707 at 1e4, 0.04846 at 2e5)
+
+[replication] T=200,000  n=5 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  1.012e-02 ±  5.50e-03  3.835e-03 ±  3.19e-03   6.29e-03 [-2.43e-03,  1.50e-02]  0.90  1.16e-01  1.52e-01   1.25e-01   4/5
+  2/3  6.244e-03 ±  4.50e-03  7.241e-04 ±  7.11e-04   5.52e-03 [-9.17e-04,  1.20e-02]  1.06  7.59e-02  1.52e-01   1.25e-01   4/5
+ 0.85  6.943e-03 ±  2.42e-03  9.170e-05 ±  6.85e-05   6.85e-03 [ 3.89e-03,  9.81e-03]  2.87  3.03e-03  1.21e-02   6.25e-02   5/5
+    1  8.025e-03 ±  2.87e-03  2.317e-05 ±  1.16e-05   8.00e-03 [ 4.44e-03,  1.16e-02]  2.79  3.37e-03  1.21e-02   6.25e-02   5/5
+
+[replication] log-log slopes over T in [10,000, 200,000]
+  critic MSE: mean-curve -0.566; seedwise -0.568 ± 0.067, 95% CI [-0.652, -0.484]
+  q=0.55: coupled mean-curve -0.642; seedwise -0.636 ± 0.162 CI [-0.838, -0.435]; oracle mean-curve -0.636
+  q= 2/3: coupled mean-curve -0.529; seedwise -0.495 ± 0.179 CI [-0.717, -0.274]; oracle mean-curve -0.758
+  q=0.85: coupled mean-curve -0.497; seedwise -0.442 ± 0.166 CI [-0.648, -0.236]; oracle mean-curve -0.992
+  q=   1: coupled mean-curve -0.527; seedwise -0.410 ± 0.312 CI [-0.797, -0.023]; oracle mean-curve -1.193
+note: the paper fits on the 5 paper horizons only; we fit on all log-grid checkpoints in range.
+
+[replication] basin diagnostics (eta_loc=0.5, v_in=0.0953); p_in(T) upper estimate = fraction with V(W_T/2) > v_in
+  coupled 0.55: entered 5/5; entry time median 784, max 1067; runs with exit after entry 3; global min eta 1.29e-05; p_in est {20000: 0.4, 200000: 0.0}
+   coupled 2/3: entered 5/5; entry time median 1069, max 1381; runs with exit after entry 0; global min eta 5.16e-07; p_in est {20000: 0.2, 200000: 0.0}
+  coupled 0.85: entered 5/5; entry time median 1893, max 2306; runs with exit after entry 0; global min eta 1.27e-06; p_in est {20000: 0.0, 200000: 0.0}
+     coupled 1: entered 5/5; entry time median 4307, max 6735; runs with exit after entry 0; global min eta 8.85e-07; p_in est {20000: 0.0, 200000: 0.0}
+  oracle  0.55: entered 5/5; entry time median 58, max 98; runs with exit after entry 1; global min eta 4.69e-03; p_in est {20000: 0.0, 200000: 0.0}
+   oracle  2/3: entered 5/5; entry time median 86, max 154; runs with exit after entry 0; global min eta 3.92e-03; p_in est {20000: 0.0, 200000: 0.0}
+  oracle  0.85: entered 5/5; entry time median 127, max 232; runs with exit after entry 0; global min eta 5.29e-03; p_in est {20000: 0.0, 200000: 0.0}
+     oracle  1: entered 5/5; entry time median 304, max 661; runs with exit after entry 0; global min eta 5.92e-03; p_in est {20000: 0.0, 200000: 0.0}
+
+=== 2. a=20, 30 seeds, T<=2e6 ===
+
+[a=20] T=200,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  9.906e-03 ±  6.80e-03  4.417e-03 ±  3.71e-03   5.49e-03 [ 3.09e-03,  7.89e-03]  0.86  6.11e-05  6.11e-05   4.97e-05  25/30
+  2/3  5.151e-03 ±  3.73e-03  9.014e-04 ±  7.95e-04   4.25e-03 [ 2.81e-03,  5.69e-03]  1.11  1.38e-06  2.76e-06   1.68e-06  27/30
+ 0.85  4.586e-03 ±  2.87e-03  1.101e-04 ±  8.29e-05   4.48e-03 [ 3.40e-03,  5.55e-03]  1.56  2.12e-09  8.46e-09   1.86e-09  30/30
+    1  5.461e-03 ±  3.99e-03  2.010e-05 ±  1.53e-05   5.44e-03 [ 3.95e-03,  6.93e-03]  1.36  3.20e-08  9.59e-08   1.86e-09  30/30
+
+[a=20] T=2,000,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  3.841e-03 ±  3.56e-03  1.657e-03 ±  1.64e-03   2.18e-03 [ 1.21e-03,  3.15e-03]  0.84  7.56e-05  7.56e-05   2.76e-06  26/30
+  2/3  2.396e-03 ±  2.21e-03  3.172e-04 ±  2.91e-04   2.08e-03 [ 1.32e-03,  2.84e-03]  1.02  4.86e-06  9.72e-06   9.31e-09  29/30
+ 0.85  2.018e-03 ±  1.49e-03  1.755e-05 ±  1.66e-05   2.00e-03 [ 1.45e-03,  2.56e-03]  1.35  3.96e-08  1.19e-07   1.86e-09  30/30
+    1  2.281e-03 ±  1.62e-03  1.942e-06 ±  1.66e-06   2.28e-03 [ 1.67e-03,  2.88e-03]  1.41  1.68e-08  6.70e-08   1.86e-09  30/30
+
+[a=20] log-log slopes over T in [10,000, 200,000]
+  critic MSE: mean-curve -0.578; seedwise -0.577 ± 0.070, 95% CI [-0.604, -0.551]
+  q=0.55: coupled mean-curve -0.547; seedwise -0.537 ± 0.175 CI [-0.603, -0.472]; oracle mean-curve -0.532
+  q= 2/3: coupled mean-curve -0.531; seedwise -0.476 ± 0.165 CI [-0.538, -0.415]; oracle mean-curve -0.707
+  q=0.85: coupled mean-curve -0.461; seedwise -0.389 ± 0.177 CI [-0.455, -0.323]; oracle mean-curve -0.922
+  q=   1: coupled mean-curve -0.704; seedwise -0.463 ± 0.406 CI [-0.615, -0.312]; oracle mean-curve -1.210
+
+[a=20] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.498; seedwise -0.500 ± 0.020, 95% CI [-0.507, -0.493]
+  q=0.55: coupled mean-curve -0.449; seedwise -0.470 ± 0.293 CI [-0.580, -0.361]; oracle mean-curve -0.553
+  q= 2/3: coupled mean-curve -0.425; seedwise -0.451 ± 0.240 CI [-0.541, -0.362]; oracle mean-curve -0.598
+  q=0.85: coupled mean-curve -0.385; seedwise -0.390 ± 0.127 CI [-0.437, -0.343]; oracle mean-curve -0.864
+  q=   1: coupled mean-curve -0.383; seedwise -0.375 ± 0.089 CI [-0.409, -0.342]; oracle mean-curve -1.074
+
+[a=20] basin diagnostics (eta_loc=0.5, v_in=0.0953); p_in(T) upper estimate = fraction with V(W_T/2) > v_in
+  coupled 0.55: entered 30/30; entry time median 514, max 1067; runs with exit after entry 13; global min eta 8.63e-09; p_in est {20000: 0.43333333333333335, 200000: 0.0, 2000000: 0.0}
+   coupled 2/3: entered 30/30; entry time median 728, max 1830; runs with exit after entry 1; global min eta 9.44e-08; p_in est {20000: 0.1, 200000: 0.0, 2000000: 0.0}
+  coupled 0.85: entered 30/30; entry time median 1501, max 4817; runs with exit after entry 0; global min eta 1.12e-10; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+     coupled 1: entered 30/30; entry time median 3344, max 18670; runs with exit after entry 0; global min eta 8.85e-07; p_in est {20000: 0.1, 200000: 0.0, 2000000: 0.0}
+  oracle  0.55: entered 30/30; entry time median 34, max 126; runs with exit after entry 8; global min eta 4.06e-05; p_in est {20000: 0.1, 200000: 0.0, 2000000: 0.0}
+   oracle  2/3: entered 30/30; entry time median 44, max 182; runs with exit after entry 0; global min eta 3.81e-08; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+  oracle  0.85: entered 30/30; entry time median 127, max 814; runs with exit after entry 0; global min eta 3.64e-07; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+     oracle  1: entered 30/30; entry time median 382, max 5956; runs with exit after entry 0; global min eta 2.00e-08; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+
+=== 3. Gain sweep, 30 seeds, T<=2e6 (threshold a > 49.81 for r_theta > 1) ===
+
+--- a=20, r_theta=0.402; critic-limited bound exponent -0.402 ---
+
+[a=20] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.498; seedwise -0.500 ± 0.020, 95% CI [-0.507, -0.493]
+  q=0.55: coupled mean-curve -0.449; seedwise -0.470 ± 0.293 CI [-0.580, -0.361]; oracle mean-curve -0.553
+  q= 2/3: coupled mean-curve -0.425; seedwise -0.451 ± 0.240 CI [-0.541, -0.362]; oracle mean-curve -0.598
+  q=0.85: coupled mean-curve -0.385; seedwise -0.390 ± 0.127 CI [-0.437, -0.343]; oracle mean-curve -0.864
+  q=   1: coupled mean-curve -0.383; seedwise -0.375 ± 0.089 CI [-0.409, -0.342]; oracle mean-curve -1.074
+
+[a=20] T=2,000,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  3.841e-03 ±  3.56e-03  1.657e-03 ±  1.64e-03   2.18e-03 [ 1.21e-03,  3.15e-03]  0.84  7.56e-05  7.56e-05   2.76e-06  26/30
+  2/3  2.396e-03 ±  2.21e-03  3.172e-04 ±  2.91e-04   2.08e-03 [ 1.32e-03,  2.84e-03]  1.02  4.86e-06  9.72e-06   9.31e-09  29/30
+ 0.85  2.018e-03 ±  1.49e-03  1.755e-05 ±  1.66e-05   2.00e-03 [ 1.45e-03,  2.56e-03]  1.35  3.96e-08  1.19e-07   1.86e-09  30/30
+    1  2.281e-03 ±  1.62e-03  1.942e-06 ±  1.66e-06   2.28e-03 [ 1.67e-03,  2.88e-03]  1.41  1.68e-08  6.70e-08   1.86e-09  30/30
+  mean critic MSE at 2e6 1.386e-02; max critic MSE at any checkpoint 7.010e+00
+
+--- a=40, r_theta=0.803; critic-limited bound exponent -0.803 ---
+
+[a=40] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.873; seedwise -0.885 ± 0.123, 95% CI [-0.931, -0.839]
+  q=0.55: coupled mean-curve -0.549; seedwise -0.582 ± 0.282 CI [-0.688, -0.477]; oracle mean-curve -0.553
+  q= 2/3: coupled mean-curve -0.667; seedwise -0.715 ± 0.279 CI [-0.819, -0.611]; oracle mean-curve -0.598
+  q=0.85: coupled mean-curve -0.771; seedwise -0.895 ± 0.358 CI [-1.028, -0.761]; oracle mean-curve -0.864
+  q=   1: coupled mean-curve -0.767; seedwise -0.844 ± 0.274 CI [-0.946, -0.742]; oracle mean-curve -1.074
+
+[a=40] T=2,000,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  1.758e-03 ±  1.75e-03  1.657e-03 ±  1.64e-03   1.01e-04 [-6.05e-05,  2.63e-04]  0.23  2.10e-01  2.10e-01   2.45e-01  17/30
+  2/3  4.689e-04 ±  5.04e-04  3.172e-04 ±  2.91e-04   1.52e-04 [ 3.48e-05,  2.69e-04]  0.48  1.28e-02  2.55e-02   1.97e-02  19/30
+ 0.85  1.825e-04 ±  2.04e-04  1.755e-05 ±  1.66e-05   1.65e-04 [ 8.97e-05,  2.40e-04]  0.82  1.06e-04  3.18e-04   2.76e-06  25/30
+    1  2.080e-04 ±  2.14e-04  1.942e-06 ±  1.66e-06   2.06e-04 [ 1.26e-04,  2.86e-04]  0.96  1.22e-05  4.89e-05   1.86e-09  30/30
+  mean critic MSE at 2e6 8.473e-04; max critic MSE at any checkpoint 1.824e+00
+
+--- a=60, r_theta=1.205; critic-limited bound exponent -1.000 ---
+
+[a=60] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.955; seedwise -0.956 ± 0.215, 95% CI [-1.036, -0.876]
+  q=0.55: coupled mean-curve -0.546; seedwise -0.584 ± 0.299 CI [-0.696, -0.472]; oracle mean-curve -0.553
+  q= 2/3: coupled mean-curve -0.648; seedwise -0.682 ± 0.315 CI [-0.800, -0.564]; oracle mean-curve -0.598
+  q=0.85: coupled mean-curve -0.886; seedwise -0.910 ± 0.407 CI [-1.062, -0.758]; oracle mean-curve -0.864
+  q=   1: coupled mean-curve -0.941; seedwise -0.983 ± 0.414 CI [-1.138, -0.829]; oracle mean-curve -1.074
+
+[a=60] T=2,000,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  1.640e-03 ±  1.65e-03  1.657e-03 ±  1.64e-03  -1.70e-05 [-7.19e-05,  3.79e-05] -0.12  5.31e-01  6.79e-01   4.40e-01  16/30
+  2/3  3.398e-04 ±  3.24e-04  3.172e-04 ±  2.91e-04   2.26e-05 [-2.50e-05,  7.01e-05]  0.18  3.40e-01  6.79e-01   7.77e-01  15/30
+ 0.85  6.101e-05 ±  7.79e-05  1.755e-05 ±  1.66e-05   4.35e-05 [ 1.69e-05,  7.00e-05]  0.61  2.25e-03  6.76e-03   4.42e-06  26/30
+    1  5.319e-05 ±  6.22e-05  1.942e-06 ±  1.66e-06   5.12e-05 [ 2.80e-05,  7.45e-05]  0.82  9.77e-05  3.91e-04   1.86e-09  30/30
+  mean critic MSE at 2e6 4.339e-04; max critic MSE at any checkpoint 1.082e+00
+
+--- a=100, r_theta=2.008; critic-limited bound exponent -1.000 ---
+
+[a=100] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.957; seedwise -0.941 ± 0.252, 95% CI [-1.036, -0.847]
+  q=0.55: coupled mean-curve -0.555; seedwise -0.593 ± 0.294 CI [-0.703, -0.483]; oracle mean-curve -0.553
+  q= 2/3: coupled mean-curve -0.639; seedwise -0.656 ± 0.361 CI [-0.791, -0.521]; oracle mean-curve -0.598
+  q=0.85: coupled mean-curve -0.867; seedwise -0.876 ± 0.464 CI [-1.050, -0.703]; oracle mean-curve -0.864
+  q=   1: coupled mean-curve -0.881; seedwise -0.847 ± 0.565 CI [-1.058, -0.636]; oracle mean-curve -1.074
+
+[a=100] T=2,000,000  n=30 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  1.662e-03 ±  1.67e-03  1.657e-03 ±  1.64e-03   5.55e-06 [-5.32e-05,  6.43e-05]  0.04  8.48e-01  8.48e-01   8.55e-01  14/30
+  2/3  3.372e-04 ±  3.14e-04  3.172e-04 ±  2.91e-04   2.00e-05 [-2.44e-05,  6.45e-05]  0.17  3.64e-01  7.28e-01   5.98e-01  16/30
+ 0.85  4.900e-05 ±  5.63e-05  1.755e-05 ±  1.66e-05   3.14e-05 [ 1.43e-05,  4.86e-05]  0.69  7.67e-04  2.30e-03   2.08e-05  22/30
+    1  3.605e-05 ±  2.75e-05  1.942e-06 ±  1.66e-06   3.41e-05 [ 2.39e-05,  4.43e-05]  1.25  1.67e-07  6.69e-07   1.86e-09  30/30
+  mean critic MSE at 2e6 4.958e-04; max critic MSE at any checkpoint 1.343e+00
+
+=== 4. Robustness: a=20, 200 seeds ===
+
+[a=20 n=200] T=200,000  n=200 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  1.078e-02 ±  9.43e-03  4.925e-03 ±  4.87e-03   5.85e-03 [ 4.89e-03,  6.81e-03]  0.85  2.47e-25  2.47e-25   7.22e-24 169/200
+  2/3  5.574e-03 ±  4.50e-03  1.155e-03 ±  1.06e-03   4.42e-03 [ 3.82e-03,  5.01e-03]  1.03  2.28e-33  4.55e-33   5.17e-31 184/200
+ 0.85  4.485e-03 ±  3.21e-03  1.272e-04 ±  9.62e-05   4.36e-03 [ 3.91e-03,  4.81e-03]  1.36  3.70e-47  1.48e-46   1.44e-34 200/200
+    1  5.232e-03 ±  3.98e-03  2.471e-05 ±  2.20e-05   5.21e-03 [ 4.65e-03,  5.76e-03]  1.31  3.45e-45  1.04e-44   1.44e-34 200/200
+
+[a=20 n=200] T=2,000,000  n=200 seeds
+    q             coupled eF              oracle eF               paired diff (95% CI)     d         p    p_Holm p_Wilcoxon  #pos
+ 0.55  3.498e-03 ±  3.15e-03  1.380e-03 ±  1.27e-03   2.12e-03 [ 1.77e-03,  2.47e-03]  0.85  3.38e-25  3.38e-25   1.00e-25 167/200
+  2/3  2.094e-03 ±  1.59e-03  2.591e-04 ±  2.08e-04   1.84e-03 [ 1.62e-03,  2.05e-03]  1.19  2.79e-40  5.59e-40   3.09e-34 195/200
+ 0.85  1.835e-03 ±  1.25e-03  1.842e-05 ±  1.67e-05   1.82e-03 [ 1.64e-03,  1.99e-03]  1.46  2.83e-51  8.48e-51   1.46e-34 199/200
+    1  2.131e-03 ±  1.41e-03  2.360e-06 ±  2.23e-06   2.13e-03 [ 1.93e-03,  2.33e-03]  1.51  2.20e-53  8.79e-53   1.44e-34 200/200
+
+[a=20 n=200] log-log slopes over T in [200,000, 2,000,000]
+  critic MSE: mean-curve -0.502; seedwise -0.504 ± 0.024, 95% CI [-0.507, -0.500]
+  q=0.55: coupled mean-curve -0.509; seedwise -0.519 ± 0.270 CI [-0.557, -0.482]; oracle mean-curve -0.557
+  q= 2/3: coupled mean-curve -0.450; seedwise -0.432 ± 0.219 CI [-0.463, -0.402]; oracle mean-curve -0.671
+  q=0.85: coupled mean-curve -0.396; seedwise -0.374 ± 0.132 CI [-0.393, -0.356]; oracle mean-curve -0.837
+  q=   1: coupled mean-curve -0.390; seedwise -0.364 ± 0.120 CI [-0.381, -0.348]; oracle mean-curve -1.010
+
+[a=20 n=200] basin diagnostics (eta_loc=0.5, v_in=0.0953); p_in(T) upper estimate = fraction with V(W_T/2) > v_in
+  coupled 0.55: entered 200/200; entry time median 490, max 2810; runs with exit after entry 92; global min eta 1.08e-10; p_in est {20000: 0.415, 200000: 0.0, 2000000: 0.0}
+   coupled 2/3: entered 200/200; entry time median 684, max 4163; runs with exit after entry 2; global min eta 2.44e-10; p_in est {20000: 0.085, 200000: 0.0, 2000000: 0.0}
+  coupled 0.85: entered 200/200; entry time median 1414, max 6797; runs with exit after entry 0; global min eta 5.66e-12; p_in est {20000: 0.005, 200000: 0.0, 2000000: 0.0}
+     coupled 1: entered 200/200; entry time median 3504, max 58817; runs with exit after entry 0; global min eta 6.81e-13; p_in est {20000: 0.12, 200000: 0.0, 2000000: 0.0}
+  oracle  0.55: entered 200/200; entry time median 39, max 153; runs with exit after entry 46; global min eta 4.20e-08; p_in est {20000: 0.115, 200000: 0.0, 2000000: 0.0}
+   oracle  2/3: entered 200/200; entry time median 62, max 279; runs with exit after entry 0; global min eta 2.38e-08; p_in est {20000: 0.01, 200000: 0.0, 2000000: 0.0}
+  oracle  0.85: entered 200/200; entry time median 156, max 814; runs with exit after entry 0; global min eta 5.52e-10; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+     oracle  1: entered 200/200; entry time median 453, max 5956; runs with exit after entry 0; global min eta 5.72e-10; p_in est {20000: 0.0, 200000: 0.0, 2000000: 0.0}
+
+=== 5. Critic/target diagnostics, a=20, 30 seeds ===
+T=10,000: critic MSE 0.2538; ||theta-theta*|| 0.4978; ||C(theta)-C*||_2 0.5718; ||sin Theta(U_T,U*)||_2 0.1064
+T=200,000: critic MSE 0.0437; ||theta-theta*|| 0.2067; ||C(theta)-C*||_2 0.1776; ||sin Theta(U_T,U*)||_2 0.0629
+T=2,000,000: critic MSE 0.0139; ||theta-theta*|| 0.1163; ||C(theta)-C*||_2 0.0906; ||sin Theta(U_T,U*)||_2 0.0411
