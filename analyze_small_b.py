@@ -42,3 +42,34 @@ for b in (0.25, 0.4, 0.656):
     sel = (d['tau_in'][:, 3] >= 0) & (d['tau_in'][:, 3] <= 200000) & (d['tau_in'][:, 7] >= 0) & (d['tau_in'][:, 7] <= 200000)
     r = [np.polyfit(lx, np.log(d['ef'][sel, k, :][:, m].mean(0)), 1)[0] for k in (3, 7)]
     print(f'b={b}: n={sel.sum()}, coupled {r[0]:.3f}, oracle {r[1]:.3f}')
+
+print('\nseedwise intervals and post-entry exits on the common entered set (entry by m=2e5)')
+for b in (0.25, 0.4, 0.656):
+    d = np.load(f'results/a60_b{b:.3f}_30seeds.npz'); ck = d['ckpts']
+    m = (ck >= 200000) & (ck <= 2000000); lx = np.log(ck[m])
+    sel = (d['tau_in'][:, 3] >= 0) & (d['tau_in'][:, 3] <= 200000) & (d['tau_in'][:, 7] >= 0) & (d['tau_in'][:, 7] <= 200000)
+    s = [f'b={b}, n={sel.sum()}']
+    for name, r in (('coupled', 3), ('oracle', 7)):
+        ps = np.array([np.polyfit(lx, np.log(e[m]), 1)[0] for e in d['ef'][sel, r, :]])
+        ci = stats.t.interval(.95, len(ps) - 1, ps.mean(), stats.sem(ps))
+        ex = int((d['last_exit'][sel, r] > 200000).sum()); exany = int((d['exits'][sel, r] > 0).sum())
+        s.append(f'{name}: seedwise {ps.mean():.3f} [{ci[0]:.3f},{ci[1]:.3f}], runs with an exit after m: {ex}, runs with any exit: {exany}')
+    print('\n  '.join(s))
+
+print('\nb=0.25, 100 seeds to 2e7')
+d = np.load('results/a60_b0.250_100seeds_T2e7.npz'); ck = d['ckpts']
+for mval, lo, hi in ((2e5, 2e6, 2e7), (2e6, 2e6, 2e7)):
+    mm = ck[np.argmin(abs(ck - mval))]
+    sel = (d['tau_in'][:, 3] >= 0) & (d['tau_in'][:, 3] <= mm) & (d['tau_in'][:, 7] >= 0) & (d['tau_in'][:, 7] <= mm)
+    w = (ck >= lo) & (ck <= hi); lx = np.log(ck[w])
+    out = [f'entry by {mm}: n={sel.sum()}']
+    for name, r in (('coupled', 3), ('oracle', 7)):
+        ms = np.polyfit(lx, np.log(d['ef'][sel, r][:, w].mean(0)), 1)[0]
+        ps = np.array([np.polyfit(lx, np.log(e[w]), 1)[0] for e in d['ef'][sel, r, :]])
+        ci = stats.t.interval(.95, len(ps) - 1, ps.mean(), stats.sem(ps))
+        ex = int((d['last_exit'][sel, r] > mm).sum())
+        out.append(f'{name} [{lo:.0e},{hi:.0e}]: mean-curve {ms:.3f}, seedwise {ps.mean():.3f} [{ci[0]:.3f},{ci[1]:.3f}], exits after m {ex}')
+    print('\n  '.join(out))
+print('entered by 2e7 (coupled):', np.mean(d['tau_in'][:, 3] >= 0), ' median entry', np.median(d['tau_in'][d['tau_in'][:, 3] >= 0, 3]))
+w = (ck >= 2e6) & (ck <= 2e7)
+print('unconditional mean-curve slope [2e6,2e7] coupled:', round(np.polyfit(np.log(ck[w]), np.log(d['ef'][:, 3][:, w].mean(0)), 1)[0], 3))
