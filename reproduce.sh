@@ -21,3 +21,5 @@ python3 analyze_cov_baseline.py
 python3 analyze_long_a60.py
 python3 misspec_constants.py
 python3 analyze_misspec.py
+python3 bootstrap_slopes.py
+python3 analyze_smallb_Nc.py

@@ -42,6 +42,8 @@ pip install -r requirements.txt
 | `analyze_small_b.py` | Small-b sweep: unconditional and entry-conditioned slopes, common seed set, seedwise intervals, exits after entry, and the b=0.25 run to 2·10⁷. | Sec. VIII-G |
 | `analyze_long_a60.py` | Entry check of the sharper harmonic corollary and q=1 slopes over two decades at a=60. | Sec. VIII-E |
 | `analyze_misspec.py` | Slopes, paired tests and cross block for the misspecified ablation. | Sec. VIII-I |
+| `bootstrap_slopes.py` | 95% percentile bootstrap intervals for mean-curve slopes (whole seeds resampled 4000 times, rng seed 0); supplies every slope interval in the paper. | Table I, Sec. VIII-B, C, E, F, G |
+| `analyze_smallb_Nc.py` | For small-b seeds that entered the basin, how many lie in N_c (ε=0.2Δ\*) at m=2·10⁵, and Pr(τ≤m); 30-seed sets and the 100-seed b=0.25 run. | Sec. VIII-G |
 | `analyze_cov_baseline.py` | e_F of the top-2 eigenspace of the uniform, tail [T/2,T] and forgetting (γ_t = 3/(t+500)) covariance averages vs coupled Oja. | Sec. VIII-H |
 
 `results/` holds the per-seed records (`.npz`) that the analysis scripts read. Each file stores, per seed, the squared subspace error `ef`, the Rayleigh deficit `V`, the critic error `crit` (and `crit_g` without the constant feature), the critic parameters `thetas` at every checkpoint, and basin diagnostics (`tau_in`, `exits`, `last_exit`, `min_eta`). The run axis is ordered coupled q=0.55, 2/3, 0.85, 1, then oracle in the same order.
